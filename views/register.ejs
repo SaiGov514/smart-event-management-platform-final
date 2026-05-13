@@ -1,0 +1,32 @@
+<%- include("partials/head") %>
+<%- include("partials/navbar") %>
+
+<main class="auth-shell">
+  <%- include("partials/flash") %>
+
+  <section class="auth-card">
+    <p class="eyebrow">New user</p>
+    <h1>Create Account</h1>
+    <p class="muted">Register to book tickets and view booking history.</p>
+
+    <form action="/register" method="POST" class="stack-form">
+      <label>Full Name</label>
+      <input type="text" name="fullName" placeholder="Full name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Minimum 6 characters" required>
+
+      <label>Confirm Password</label>
+      <input type="password" name="confirmPassword" placeholder="Repeat password" required>
+
+      <button type="submit" class="btn btn-accent full">Create Account</button>
+    </form>
+
+    <p class="small-link">Already registered? <a href="/login">Login here</a></p>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

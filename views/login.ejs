@@ -1,0 +1,31 @@
+<%- include("partials/head") %>
+<%- include("partials/navbar") %>
+
+<main class="auth-shell">
+  <%- include("partials/flash") %>
+
+  <section class="auth-card">
+    <p class="eyebrow">Account access</p>
+    <h1>Login</h1>
+    <p class="muted">Access your booking history or admin event controls.</p>
+
+    <form action="/login" method="POST" class="stack-form">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter password" required>
+
+      <button type="submit" class="btn btn-accent full">Login</button>
+    </form>
+
+    <p class="small-link">No account? <a href="/register">Register here</a></p>
+
+    <div class="test-box">
+      <strong>Seeded admin:</strong>
+      <span>admin@smartevents.co.za / Admin123!</span>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

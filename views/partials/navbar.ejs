@@ -1,0 +1,24 @@
+<nav class="ops-nav">
+  <div class="nav-shell">
+    <a href="/" class="brand">Smart Events</a>
+
+    <div class="nav-links">
+      <a href="/">Events</a>
+      <a href="/contact">Contact</a>
+
+      <% if (currentUser) { %>
+        <a href="/dashboard">Dashboard</a>
+
+        <% if (currentUser.role === "admin") { %>
+          <a href="/admin/events">Admin Events</a>
+        <% } %>
+
+        <form action="/logout" method="POST" class="inline-form">
+          <button type="submit" class="btn btn-ghost">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="btn btn-accent">Login</a>
+      <% } %>
+    </div>
+  </div>
+</nav>

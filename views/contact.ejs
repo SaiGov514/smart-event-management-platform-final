@@ -1,0 +1,97 @@
+<%- include("partials/head") %>
+<%- include("partials/navbar") %>
+
+<main class="page-shell">
+  <%- include("partials/flash") %>
+
+  <section class="section-header">
+    <div>
+      <p class="eyebrow">Contact management</p>
+      <h1>Contact & Enquiries</h1>
+      <p class="muted">Submit a platform enquiry or manage incoming messages.</p>
+    </div>
+  </section>
+
+  <section class="two-column">
+    <div class="ops-card">
+      <h2>Submit Enquiry</h2>
+
+      <form action="/contact" method="POST" class="stack-form">
+        <label>Full Name</label>
+        <input 
+          type="text" 
+          name="fullName" 
+          value="<%= currentUser ? currentUser.fullName : '' %>" 
+          required
+        >
+
+        <label>Email</label>
+        <input 
+          type="email" 
+          name="email" 
+          value="<%= currentUser ? currentUser.email : '' %>" 
+          required
+        >
+
+        <label>Subject</label>
+        <input type="text" name="subject" required>
+
+        <label>Message</label>
+        <textarea name="message" rows="6" required></textarea>
+
+        <button type="submit" class="btn btn-accent full">Send Enquiry</button>
+      </form>
+    </div>
+
+    <div class="ops-card">
+      <% if (currentUser && currentUser.role === "admin") { %>
+        <h2>Admin Enquiry Queue</h2>
+
+        <% if (enquiries.length === 0) { %>
+          <p class="muted">No enquiries yet.</p>
+        <% } %>
+
+        <% enquiries.forEach(function(enquiry) { %>
+          <div class="enquiry-row">
+            <div>
+              <strong><%= enquiry.subject %></strong>
+              <span><%= enquiry.fullName %> • <%= enquiry.email %></span>
+              <p><%= enquiry.message %></p>
+            </div>
+
+            <form action="/contact/<%= enquiry._id %>?_method=PUT" method="POST" class="mini-form">
+              <select name="status">
+                <% ["new", "read", "resolved"].forEach(function(status) { %>
+                  <option value="<%= status %>" <%= enquiry.status === status ? "selected" : "" %>><%= status %></option>
+                <% }) %>
+              </select>
+              <button type="submit" class="btn btn-small btn-ghost">Update</button>
+            </form>
+
+            <form action="/contact/<%= enquiry._id %>?_method=DELETE" method="POST">
+              <button type="submit" class="btn btn-small btn-danger">Delete</button>
+            </form>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <h2>Support Process</h2>
+        <p class="muted">Enquiries are stored in MongoDB and can be reviewed by administrators.</p>
+
+        <div class="control-row">
+          <span>Storage</span>
+          <strong>MongoDB</strong>
+        </div>
+        <div class="control-row">
+          <span>Status Tracking</span>
+          <strong>New / Read / Resolved</strong>
+        </div>
+        <div class="control-row">
+          <span>Admin Access</span>
+          <strong>Protected</strong>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

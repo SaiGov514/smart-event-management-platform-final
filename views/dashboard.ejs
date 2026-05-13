@@ -1,0 +1,91 @@
+<%- include("partials/head") %>
+<%- include("partials/navbar") %>
+
+<main class="page-shell">
+  <%- include("partials/flash") %>
+
+  <section class="section-header">
+    <div>
+      <p class="eyebrow">Control panel</p>
+      <h1>Dashboard</h1>
+      <p class="muted">Welcome, <%= currentUser.fullName %>.</p>
+    </div>
+  </section>
+
+  <% if (currentUser.role === "admin") { %>
+    <section class="metric-grid">
+      <div class="metric-card">
+        <span>Total Bookings</span>
+        <strong><%= totalBookings %></strong>
+      </div>
+
+      <div class="metric-card">
+        <span>Total Events</span>
+        <strong><%= totalEvents %></strong>
+      </div>
+
+      <div class="metric-card">
+        <span>New Enquiries</span>
+        <strong><%= openEnquiries %></strong>
+      </div>
+    </section>
+
+    <section class="two-column">
+      <div class="ops-card">
+        <h2>Popular Events</h2>
+
+        <% if (popularEvents.length === 0) { %>
+          <p class="muted">No bookings recorded yet.</p>
+        <% } %>
+
+        <% popularEvents.forEach(function(item) { %>
+          <div class="list-row">
+            <div>
+              <strong><%= item.eventDetails.title %></strong>
+              <span><%= item.bookingCount %> booking records</span>
+            </div>
+            <strong><%= item.totalTicketsBooked %> tickets</strong>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="ops-card">
+        <h2>Capacity Usage</h2>
+
+        <% capacityStats.forEach(function(event) { %>
+          <div class="list-row">
+            <div>
+              <strong><%= event.title %></strong>
+              <span><%= event.booked %> booked from <%= event.capacity %></span>
+            </div>
+            <strong><%= event.availableTickets %> left</strong>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  <% } else { %>
+    <section class="ops-card">
+      <h2>Your Booking History</h2>
+
+      <% if (userBookings.length === 0) { %>
+        <p class="muted">You have not booked any tickets yet.</p>
+        <a href="/" class="btn btn-accent">Browse Events</a>
+      <% } %>
+
+      <% userBookings.forEach(function(booking) { %>
+        <div class="booking-row">
+          <div>
+            <strong><%= booking.event ? booking.event.title : "Deleted Event" %></strong>
+            <span><%= booking.createdAt.toDateString() %></span>
+          </div>
+          <div>
+            <span><%= booking.numberOfTickets %> ticket(s)</span>
+            <strong>R<%= booking.totalPrice %></strong>
+          </div>
+        </div>
+      <% }) %>
+    </section>
+  <% } %>
+</main>
+
+<%- include("partials/footer") %>

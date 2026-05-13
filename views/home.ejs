@@ -1,0 +1,118 @@
+<%- include("partials/head") %>
+<%- include("partials/navbar") %>
+
+<main class="page-shell">
+  <%- include("partials/flash") %>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Secure event operations</p>
+      <h1>Smart Event Management<br>& Ticketing Platform</h1>
+      <p class="hero-text">
+        Discover events, book tickets, and manage bookings with controlled capacity and role-aware access.
+      </p>
+      <div class="hero-actions">
+        <a href="#events" class="btn btn-accent">Browse Events</a>
+        <% if (!currentUser) { %>
+          <a href="/register" class="btn btn-ghost">Create Account</a>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <h2>Platform Controls</h2>
+      <div class="control-row">
+        <span>Authentication</span>
+        <strong>Active</strong>
+      </div>
+      <div class="control-row">
+        <span>Capacity Checks</span>
+        <strong>Enabled</strong>
+      </div>
+      <div class="control-row">
+        <span>Admin CRUD</span>
+        <strong>Role Based</strong>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="section-header">
+    <div>
+      <p class="eyebrow">Event discovery</p>
+      <h2>Available Events</h2>
+    </div>
+  </section>
+
+  <form method="GET" action="/" class="filter-bar">
+    <input type="text" name="search" placeholder="Search by title, venue or description" value="<%= filters.search %>">
+
+    <select name="category">
+      <% ["All Categories", "Conference", "Workshop", "Music Festival", "Private Event", "Other"].forEach(function(cat) { %>
+        <option value="<%= cat %>" <%= filters.category === cat ? "selected" : "" %>><%= cat %></option>
+      <% }) %>
+    </select>
+
+    <input type="date" name="date" value="<%= filters.date %>">
+
+    <button type="submit" class="btn btn-accent">Filter</button>
+  </form>
+
+  <% if (events.length === 0) { %>
+    <div class="empty-state">
+      <h3>No events found</h3>
+      <p>Try changing the search or filter values.</p>
+    </div>
+  <% } %>
+
+  <section class="event-grid">
+    <% events.forEach(function(event) { %>
+      <article class="event-card">
+        <div class="card-topline">
+          <span class="pill"><%= event.category %></span>
+          <span class="pill <%= event.availableTickets > 0 ? "" : "danger" %>">
+            <%= event.availableTickets > 0 ? "Available" : "Sold Out" %>
+          </span>
+        </div>
+
+        <h3><%= event.title %></h3>
+        <p class="muted"><%= event.description %></p>
+
+        <div class="event-meta">
+          <span>Date</span>
+          <strong><%= event.eventDate.toDateString() %></strong>
+        </div>
+
+        <div class="event-meta">
+          <span>Venue</span>
+          <strong><%= event.venue %></strong>
+        </div>
+
+        <div class="event-meta">
+          <span>Price</span>
+          <strong>R<%= event.price %></strong>
+        </div>
+
+        <div class="event-meta">
+          <span>Tickets Available</span>
+          <strong><%= event.availableTickets %> / <%= event.capacity %></strong>
+        </div>
+
+        <% if (currentUser && currentUser.role !== "admin" && event.availableTickets > 0) { %>
+          <form action="/bookings" method="POST" class="booking-form">
+            <input type="hidden" name="eventId" value="<%= event._id %>">
+            <input type="number" name="numberOfTickets" min="1" max="<%= event.availableTickets %>" value="1">
+            <button type="submit" class="btn btn-accent full">Book Ticket</button>
+          </form>
+        <% } else if (!currentUser) { %>
+          <a href="/login" class="btn btn-accent full">Login to Book</a>
+        <% } else if (currentUser.role === "admin") { %>
+          <a href="/admin/events/<%= event._id %>/edit" class="btn btn-ghost full">Manage Event</a>
+        <% } else { %>
+          <button class="btn btn-disabled full" disabled>Sold Out</button>
+        <% } %>
+      </article>
+    <% }) %>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

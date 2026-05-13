@@ -1,0 +1,35 @@
+{
+  "name": "smart-event-management-platform",
+  "version": "1.0.0",
+  "description": "Smart Event Management and Ticketing Platform using Node.js, Express, EJS and MongoDB.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node seed/seedData.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "ejs",
+    "mongodb",
+    "mongoose",
+    "events",
+    "tickets"
+  ],
+  "author": "Advanced Events Project Group",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "connect-flash": "^0.1.1",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "method-override": "^3.0.0",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

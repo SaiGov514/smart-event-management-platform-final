@@ -1,0 +1,108 @@
+<%- include("partials/head") %>
+<%- include("partials/navbar") %>
+
+<main class="page-shell">
+  <%- include("partials/flash") %>
+
+  <section class="section-header">
+    <div>
+      <p class="eyebrow">Admin only</p>
+      <h1>Event Management</h1>
+      <p class="muted">Create, update and remove platform events.</p>
+    </div>
+  </section>
+
+  <section class="two-column wide-left">
+    <div class="ops-card">
+      <h2><%= editingEvent ? "Edit Event" : "Create Event" %></h2>
+
+      <form 
+        action="<%= editingEvent ? '/admin/events/' + editingEvent._id + '?_method=PUT' : '/admin/events' %>" 
+        method="POST" 
+        class="stack-form"
+      >
+        <label>Title</label>
+        <input type="text" name="title" value="<%= editingEvent ? editingEvent.title : '' %>" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="4" required><%= editingEvent ? editingEvent.description : '' %></textarea>
+
+        <label>Category</label>
+        <select name="category" required>
+          <% ["Conference", "Workshop", "Music Festival", "Private Event", "Other"].forEach(function(cat) { %>
+            <option value="<%= cat %>" <%= editingEvent && editingEvent.category === cat ? "selected" : "" %>><%= cat %></option>
+          <% }) %>
+        </select>
+
+        <label>Venue</label>
+        <input type="text" name="venue" value="<%= editingEvent ? editingEvent.venue : '' %>" required>
+
+        <label>Date</label>
+        <input 
+          type="date" 
+          name="eventDate" 
+          value="<%= editingEvent ? editingEvent.eventDate.toISOString().substring(0, 10) : '' %>" 
+          required
+        >
+
+        <div class="form-grid">
+          <div>
+            <label>Price</label>
+            <input type="number" name="price" min="0" value="<%= editingEvent ? editingEvent.price : '' %>" required>
+          </div>
+
+          <div>
+            <label>Capacity</label>
+            <input type="number" name="capacity" min="1" value="<%= editingEvent ? editingEvent.capacity : '' %>" required>
+          </div>
+        </div>
+
+        <% if (editingEvent) { %>
+          <label>Available Tickets</label>
+          <input type="number" name="availableTickets" min="0" value="<%= editingEvent.availableTickets %>" required>
+
+          <label class="checkbox-row">
+            <input type="checkbox" name="isActive" <%= editingEvent.isActive ? "checked" : "" %>>
+            Active event
+          </label>
+        <% } %>
+
+        <button type="submit" class="btn btn-accent full">
+          <%= editingEvent ? "Update Event" : "Create Event" %>
+        </button>
+
+        <% if (editingEvent) { %>
+          <a href="/admin/events" class="btn btn-ghost full">Cancel Edit</a>
+        <% } %>
+      </form>
+    </div>
+
+    <div class="ops-card">
+      <h2>Current Events</h2>
+
+      <% if (events.length === 0) { %>
+        <p class="muted">No events have been created.</p>
+      <% } %>
+
+      <% events.forEach(function(event) { %>
+        <div class="admin-event-row">
+          <div>
+            <strong><%= event.title %></strong>
+            <span><%= event.category %> • <%= event.eventDate.toDateString() %></span>
+            <span><%= event.availableTickets %> / <%= event.capacity %> tickets left</span>
+          </div>
+
+          <div class="row-actions">
+            <a href="/admin/events/<%= event._id %>/edit" class="btn btn-small btn-ghost">Edit</a>
+
+            <form action="/admin/events/<%= event._id %>?_method=DELETE" method="POST">
+              <button type="submit" class="btn btn-small btn-danger">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>
